@@ -1,12 +1,30 @@
 # memos-termux
 
-## How it was built
+Unofficial installer for [Memos](https://github.com/usememos/memos) on arm64 Android with Termux. Not affiliated with the Memos project.
 
-Built natively in Termux from the upstream tag 26.11.3:
+The binary is an unmodified build of Memos 26.11.3, compiled natively in Termux. Source: https://github.com/usememos/memos/tree/26.11.3
 
-    go build -ldflags "-s -w \
-      -X github.com/usememos/memos/internal/version.Version=26.11.3 \
-      -X github.com/usememos/memos/internal/version.Commit=<commit sha of the tag>" \
-      -o memos ./cmd/memos
+## Install
 
-The web frontend was built first with `pnpm release` in `web/`, which writes into `server/frontend/dist` and gets embedded in the binary.
+```bash
+pkg install -y git
+git clone https://github.com/GiJorge/memos-termux
+bash memos-termux/install.sh
+~/memos/start.sh
+```
+
+Open `http://localhost:5230` and create your account. From other devices on your Wi-Fi use `http://<phone-ip>:5230`.
+
+## Keep it running
+
+- Set Termux battery usage to Unrestricted.
+- On Android 12+ the system may kill background processes; with root or adb, disable the phantom process killer.
+- Run in `tmux`, or use Termux:Boot to start on boot.
+
+## Backup
+
+Everything lives in `~/memos/data` (database and uploads). Stop the server and copy that folder.
+
+## Limitations
+
+arm64 only. Reinstalling keeps `~/memos/data`, but the installer refuses to run if `~/memos` exists, so move it aside first.
