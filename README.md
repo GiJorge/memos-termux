@@ -28,3 +28,9 @@ Everything lives in `~/memos/data` (database and uploads). Stop the server and c
 ## Limitations
 
 arm64 only. Reinstalling keeps `~/memos/data`, but the installer refuses to run if `~/memos` exists, so move it aside first.
+
+## License
+
+The scripts in this repository are released under the [MIT License](LICENSE).
+The prebuilt binary is an unmodified build of [Memos](https://github.com/usememos/memos),
+which is also MIT licensed; its license is included as [LICENSE-memos](LICENSE-memos).
