@@ -4,7 +4,7 @@ set -e
 VER="26.11.3"
 REPO="GiJorge/memos-termux"
 ASSET="memos-${VER}-termux-arm64.tar.gz"
-SHA256="PASTE_HASH"
+SHA256="22fb09d91e8161911d146fe4256baf82ac54b1a58b7b56449828234cad8a02c2"
 DIR="$HOME/memos"
 
 [ -d "$PREFIX/bin" ] || { echo "Run this inside Termux."; exit 1; }
