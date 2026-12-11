@@ -4,7 +4,7 @@ set -e
 VER="26.11.3"
 ASSET="memos_${VER}_linux_arm64.tar.gz"
 URL="https://github.com/usememos/memos/releases/download/$VER/$ASSET"
-SHA256="PASTE_REAL_HASH"
+SHA256="96a31f7a22a30b2a1164b3242467fdc1c2f21b0342599b5337b91729a04793e1"
 DIR="$HOME/memos"
 
 echo "$SHA256" | grep -Eq '^[0-9a-f]{64}$' || { echo "Installer has no valid checksum set."; exit 1; }
