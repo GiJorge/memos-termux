@@ -4,7 +4,7 @@ Unofficial installer for [Memos](https://github.com/usememos/memos), the self-ho
 
 The installer downloads the **official upstream release** and verifies its SHA-256 checksum before installing. Nothing is rebuilt or modified. No root and no Docker are needed.
 
-**Status:** tested from a clean Termux install on a Samsung Galaxy A07 and in a Termux Docker environment. Pinned to Memos **26.11.3**.
+**Status:** tested from a clean Termux install on a Samsung Galaxy M30, a Samsung Galaxy A07, and in a Termux Docker environment. Pinned to Memos **26.11.3**.
 
 ## Requirements
 
