@@ -29,6 +29,12 @@ Everything lives in `~/memos/data` (database and uploads). Stop the server and c
 
 arm64 only. Reinstalling keeps `~/memos/data`, but the installer refuses to run if `~/memos` exists, so move it aside first.
 
+## How it works
+
+The installer downloads the official upstream release (`memos_26.11.3_linux_arm64.tar.gz`) from the Memos GitHub releases page and verifies its SHA-256 before installing. Nothing is rebuilt or modified.
+
+Known limitation: the upstream binary is a static Linux build, not an Android build. Outbound network features (webhooks, link previews, SSO, S3) may fail because Termux has no `/etc/resolv.conf` and no system CA store. The start script sets `SSL_CERT_FILE` for certificates.
+
 ## License
 
 The scripts in this repository are released under the [MIT License](LICENSE).

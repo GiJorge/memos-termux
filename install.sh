@@ -1,23 +1,29 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Unofficial Memos installer for Termux (arm64)
+# Unofficial Memos installer for Termux (arm64). Downloads the official upstream release.
 set -e
 VER="26.11.3"
-REPO="GiJorge/memos-termux"
-ASSET="memos-${VER}-termux-arm64.tar.gz"
-SHA256="22fb09d91e8161911d146fe4256baf82ac54b1a58b7b56449828234cad8a02c2"
+ASSET="memos_${VER}_linux_arm64.tar.gz"
+URL="https://github.com/usememos/memos/releases/download/$VER/$ASSET"
+SHA256="PASTE_REAL_HASH"
 DIR="$HOME/memos"
 
+echo "$SHA256" | grep -Eq '^[0-9a-f]{64}$' || { echo "Installer has no valid checksum set."; exit 1; }
 [ -d "$PREFIX/bin" ] || { echo "Run this inside Termux."; exit 1; }
 [ "$(uname -m)" = "aarch64" ] || { echo "arm64 only. Detected: $(uname -m)"; exit 1; }
 [ -d "$DIR" ] && { echo "$DIR already exists. Move it first, then rerun."; exit 1; }
 
-pkg update -y && pkg install -y curl
+pkg update -y && pkg install -y curl ca-certificates
+TMP="$(mktemp -d)"
+curl -fL -o "$TMP/$ASSET" "$URL"
+echo "$SHA256  $TMP/$ASSET" | sha256sum -c - || { echo "Checksum mismatch, aborting."; rm -rf "$TMP"; exit 1; }
+tar -xzf "$TMP/$ASSET" -C "$TMP"
+BIN="$(find "$TMP" -type f -name memos | head -1)"
+[ -n "$BIN" ] || { echo "memos binary not found in archive."; rm -rf "$TMP"; exit 1; }
+
 mkdir -p "$DIR/data"
-curl -fL -o "$HOME/$ASSET" "https://github.com/$REPO/releases/download/$VER/$ASSET"
-echo "$SHA256  $HOME/$ASSET" | sha256sum -c - || { echo "Checksum mismatch, aborting."; exit 1; }
-tar -xzf "$HOME/$ASSET" -C "$DIR"
-rm -f "$HOME/$ASSET"
+cp "$BIN" "$DIR/memos"
 chmod +x "$DIR/memos"
+rm -rf "$TMP"
 
 cat > "$DIR/start.sh" <<'EOF'
 #!/data/data/com.termux/files/usr/bin/bash
@@ -25,6 +31,7 @@ termux-wake-lock
 export MEMOS_MODE=prod
 export MEMOS_PORT=5230
 export MEMOS_DATA=$HOME/memos/data
+export SSL_CERT_FILE=$PREFIX/etc/tls/cert.pem
 cd $HOME/memos
 exec ./memos
 EOF
